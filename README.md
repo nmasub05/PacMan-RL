@@ -26,7 +26,7 @@ randomly instead.
 ## Train ghosts
 
 The current trainer takes a ghost name as a positional argument and uses the
-fixed `EPISODES = 4000` setting in `train.py`. With the virtual environment
+fixed `EPISODES = 10000` setting in `train.py`. With the virtual environment
 active, train one ghost:
 
 ```bash
@@ -43,7 +43,7 @@ Valid names are `red`, `pink`, `blue`, `orange`, and `all`. Each trained table
 is written to `models/<name>_q_table.json`. The trainer prints progress every
 500 episodes, but does not yet report capture rate or other evaluation metrics.
 
-For a short pilot, temporarily change `EPISODES = 4000` near the top of
+For a short pilot, temporarily change `EPISODES = 10000` near the top of
 `train.py` to `EPISODES = 250`, run `python train.py red`, then restore it to
 4000 before the full comparison. Training overwrites the model file for that
 ghost, so copy or rename a policy first if you want to keep multiple versions.
