@@ -95,16 +95,16 @@ def load_q_table(name):
     return {tuple(map(int, key.split(","))): row for key, row in data["q"].items()}
 
 
-def choose_move(table, ghost_pos, game, heading):
+def choose_move(table, ghost_pos, game, heading, rng=random):
     """Pick the highest-valued legal move for the current state."""
     legal = [a for a, d in MOVES.items() if move(ghost_pos, d, ghost=True) != ghost_pos]
     state = (*ghost_pos, *game.player, HEADINGS[heading])
     row = table.get(state)
     if row is None:  # state never seen in training: wander randomly
-        return random.choice(legal)
+        return rng.choice(legal)
     scores = dict(zip(MOVES, row))
     best = max(scores[a] for a in legal)
-    return random.choice([a for a in legal if scores[a] == best])
+    return rng.choice([a for a in legal if scores[a] == best])
 
 
 def make_ghosts():
