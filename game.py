@@ -1,7 +1,9 @@
 """Small Pac-Man game with Q-learning ghosts. Run with: python game.py"""
 
+import asyncio
 import json
 import random
+import sys
 from pathlib import Path
 
 ROWS = (
@@ -21,7 +23,7 @@ TILE_SIZE = 40
 PELLET_SCORE = 10
 PLAYER_DELAY = 280  # ms between player steps while a key is held (half speed)
 GHOST_DELAY = 400  # ms between ghost steps (half speed)
-MODEL_DIR = Path("models")
+MODEL_DIR = Path(__file__).resolve().parent / "models"
 
 MOVES = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 HEADINGS = {(0, 0): 0, (0, -1): 1, (1, 0): 2, (0, 1): 3, (-1, 0): 4}
@@ -117,10 +119,13 @@ def make_ghosts():
 
 # ---------- the game ----------
 
-def run_game():
+async def run_game():
     import pygame
 
-    pygame.init()
+    if sys.platform == "emscripten":
+        pygame.display.init()
+    else:
+        pygame.init()
     screen = pygame.display.set_mode((len(ROWS[0]) * TILE_SIZE, len(ROWS) * TILE_SIZE))
     clock = pygame.time.Clock()
     keys = {
@@ -213,9 +218,10 @@ def run_game():
 
         pygame.display.flip()
         clock.tick(60)
+        await asyncio.sleep(0)
 
     pygame.quit()
 
 
 if __name__ == "__main__":
-    run_game()
+    asyncio.run(run_game())
